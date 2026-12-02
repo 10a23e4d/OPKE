@@ -1,8 +1,8 @@
 **English** | [日本語](README_ja.md)
 
-# OPKE v3.1.2 (Offline Paper-Key Encryptor)
+# OPKE v3.1.3 (Offline Paper-Key Encryptor)
 
-**OPKE (Offline Paper-Key Encryptor) v3.1.2** is a standalone offline encryption tool designed to safeguard ultra-sensitive secrets—such as VeraCrypt master passwords, password manager emergency recovery kits (1Password, Bitwarden), and root seed keys—by converting them into **cold-storage paper keys (PEM format)** and **high-density QR codes** backed by memory-hard key derivation.
+**OPKE (Offline Paper-Key Encryptor) v3.1.3** is a standalone offline encryption tool designed to safeguard ultra-sensitive secrets—such as VeraCrypt master passwords, password manager emergency recovery kits (1Password, Bitwarden), and root seed keys—by converting them into **cold-storage paper keys (PEM format)** and **high-density QR codes** backed by memory-hard key derivation.
 
 Starting with v3.0, OPKE is completely natively implemented in **Rust (`opke-rs`)** as a zero-dependency standalone binary (`.exe`), featuring compiler-guaranteed memory zeroization (`zeroize`), kernel physical memory locking (`VirtualLock` on Windows / `mlock` on Unix to prevent swapping secrets to `pagefile.sys`), hardware-accelerated AES-NI, and an **interactive guided wizard for seamless double-click execution from Windows Explorer**.
 
@@ -14,7 +14,7 @@ In v3.1, comprehensive refactoring based on the KISS principle streamlines the c
 
 ```text
 OPKE/
-├── opke-rs/              # OPKE v3.1.2 Rust source code
+├── opke-rs/              # OPKE v3.1.3 Rust source code
 │   ├── src/
 │   │   ├── core/         # Cryptographic engine (Argon2id + ChaCha20-Poly1305 + AES-256-GCM + AAD)
 │   │   ├── envelope/     # Envelope format (v2/v3 support, PEM encoding, Base64 pre-bounds)
@@ -82,7 +82,7 @@ Applies nested AEAD ciphers with complementary mathematical foundations (stream 
 ```
 
 > [!TIP]
-> **Backward Compatibility & Downgrade Defense**: OPKE v3.1.2 can parse legacy v2 envelopes. However, to prevent cryptographic downgrade attacks, decrypting v2 envelopes requires an explicit `--allow-v2` command-line flag.
+> **Backward Compatibility & Downgrade Defense**: OPKE v3.1.3 can parse legacy v2 envelopes. However, to prevent cryptographic downgrade attacks, decrypting v2 envelopes requires an explicit `--allow-v2` command-line flag.
 
 ---
 
@@ -188,6 +188,8 @@ This project is dual-licensed under:
 - **MIT License** ([LICENSE-MIT](LICENSE-MIT))
 
 You may choose to use, redistribute, or modify this software under the terms of either license.
+
+Pre-built release archives on GitHub Releases include `LICENSE-MIT`, `LICENSE-APACHE`, and `THIRD_PARTY_LICENSES.txt` (generated via `cargo-about` using [opke-rs/about.toml](opke-rs/about.toml) and [opke-rs/about.hbs](opke-rs/about.hbs)) covering third-party Rust crates and statically linked runtime components.
 
 ---
 

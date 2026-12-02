@@ -1,0 +1,44 @@
+================================================================================
+THIRD-PARTY SOFTWARE LICENSES AND NOTICES
+================================================================================
+
+This document lists the third-party Rust crates included in binary releases
+of OPKE (Offline Paper-Key Encryptor), along with their respective licenses.
+OPKE itself is dual-licensed under the MIT License (LICENSE-MIT) and the
+Apache License, Version 2.0 (LICENSE-APACHE).
+
+--------------------------------------------------------------------------------
+LICENSE SUMMARY
+--------------------------------------------------------------------------------
+{{#each overview}}
+- {{{name}}} ({{{id}}}): {{count}} crate(s)
+{{/each}}
+
+--------------------------------------------------------------------------------
+THIRD-PARTY CRATES AND LICENSE TEXTS
+--------------------------------------------------------------------------------
+{{#each licenses}}
+
+================================================================================
+License: {{{name}}} ({{{id}}})
+Used by:
+{{#each used_by}}
+  - {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}} ({{{crate.repository}}}){{/if}}
+{{/each}}
+--------------------------------------------------------------------------------
+{{{text}}}
+{{/each}}
+
+--------------------------------------------------------------------------------
+TOOLCHAIN AND SYSTEM RUNTIME NOTICES
+--------------------------------------------------------------------------------
+In addition to the crates listed above, distributed binaries statically or
+dynamically link against the following toolchain/system components:
+
+1. Rust Standard Library (std, core, alloc)
+   License: MIT OR Apache-2.0 (with third-party components such as Unicode data)
+   Repository: https://github.com/rust-lang/rust
+
+2. musl libc (statically linked in opke-linux-musl-x86_64 only)
+   License: MIT License
+   Copyright / License: https://git.musl-libc.org/cgit/musl/tree/COPYRIGHT

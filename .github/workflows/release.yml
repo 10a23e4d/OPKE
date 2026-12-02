@@ -91,6 +91,22 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-about
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - name: Generate third-party licenses & bundle license files
+        run: |
+          cd opke-rs
+          cargo fetch --locked
+          cargo about generate --locked --fail about.hbs -o "$GITHUB_WORKSPACE/dist/THIRD_PARTY_LICENSES.txt"
+          cd "$GITHUB_WORKSPACE"
+          cp LICENSE-MIT LICENSE-APACHE dist/
+
       - name: Publish GitHub Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

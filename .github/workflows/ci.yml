@@ -114,16 +114,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install cargo-audit, cargo-deny, and cargo-machete
+      - name: Install cargo-audit, cargo-deny, cargo-machete, and cargo-about
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-audit,cargo-deny,cargo-machete
+          tool: cargo-audit,cargo-deny,cargo-machete,cargo-about
 
       - name: Run cargo audit
         run: cargo audit
 
       - name: Run cargo deny check
         run: cargo deny check
+
+      - name: Verify third-party license generation (cargo-about)
+        run: |
+          cargo fetch --locked
+          cargo about generate --locked --fail about.hbs -o "${RUNNER_TEMP:-/tmp}/THIRD_PARTY_LICENSES.txt"
+          test -s "${RUNNER_TEMP:-/tmp}/THIRD_PARTY_LICENSES.txt"
 
       - name: Run cargo machete (unused dependencies)
         run: cargo machete
